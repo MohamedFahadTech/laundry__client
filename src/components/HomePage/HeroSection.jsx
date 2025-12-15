@@ -3,7 +3,8 @@ import React from "react";
 function HeroSection() {
 
     return (
-        <header>
+        <header id="home">
+
 
             {/* Background Image */}
             <div className="bg-cover bg-center">

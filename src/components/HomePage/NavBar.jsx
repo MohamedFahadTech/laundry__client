@@ -1,9 +1,8 @@
-// src/components/NavBar.jsx
 import React, { useState } from "react";
-import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline"; // Import XMarkIcon for the close button
+import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
 
 function NavBar() {
-    // 1. Manage Mobile Menu State
+
     const [isMenuOpen, setIsMenuOpen] = useState(false);
 
     const navItems = [
@@ -13,10 +12,8 @@ function NavBar() {
         { name: "Contact", href: "#contact" },
     ];
 
-    // Function to close the menu, useful for link clicks
     const closeMenu = () => setIsMenuOpen(false);
 
-    // 2. Toggle the Mobile Menu
     const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
 
     return (
