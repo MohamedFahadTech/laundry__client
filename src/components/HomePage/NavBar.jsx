@@ -1,9 +1,12 @@
 import React, { useState } from "react";
+import LoginModal from "./../Others/LoginModal";
+
 import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
 
 function NavBar() {
 
     const [isMenuOpen, setIsMenuOpen] = useState(false);
+    const [isLoginOpen, setIsLoginOpen] = useState(false);
 
     const navItems = [
         { name: "Home", href: "#home" },
@@ -44,9 +47,14 @@ function NavBar() {
 
                     {/* DESKTOP/TABLET ACTION BUTTONS (Hidden on small mobile) */}
                     <div className="hidden md:flex items-center space-x-3">
-                        <button className="text-[#F6C453] border border-white/20 px-4 py-2.5 rounded-md text-sm font-medium transition-all hover:border-[#F6C453] hover:bg-[#F6C453]/10">
+                        <button
+                            onClick={() => setIsLoginOpen(true)}
+                            className="text-[#F6C453] border border-white/20 px-4 py-2.5 rounded-md text-sm font-medium transition-all 
+    hover:border-[#F6C453] hover:bg-[#F6C453]/10"
+                        >
                             Login
                         </button>
+
 
                         <button className="bg-[#F6C453] text-black px-4 py-2.5 rounded-lg text-sm font-semibold hover:bg-[#e3b145] transition-all shadow-md shadow-[#f6c453]/20">
                             Sign Up
@@ -86,9 +94,16 @@ function NavBar() {
                     ))}
                     {/* Mobile Action Buttons */}
                     <div className="pt-4 flex flex-col space-y-3">
-                        <button className="w-full text-[#F6C453] border border-white/20 px-4 py-2.5 rounded-md text-sm font-medium transition-all hover:border-[#F6C453] hover:bg-[#F6C453]/10">
+                        <button
+                            onClick={() => {
+                                setIsLoginOpen(true);
+                                closeMenu();
+                            }}
+                            className="w-full text-[#F6C453] border border-white/20 px-4 py-2.5 rounded-md text-sm font-medium transition-all hover:border-[#F6C453] hover:bg-[#F6C453]/10"
+                        >
                             Login
                         </button>
+
                         <button className="w-full bg-[#F6C453] text-black px-4 py-2.5 rounded-lg text-sm font-semibold hover:bg-[#e3b145] transition-all shadow-md shadow-[#f6c453]/20">
                             Sign Up
                         </button>
@@ -98,6 +113,11 @@ function NavBar() {
                     </div>
                 </div>
             </div>
+            <LoginModal
+                isOpen={isLoginOpen}
+                onClose={() => setIsLoginOpen(false)}
+            />
+
         </nav>
     );
 }
