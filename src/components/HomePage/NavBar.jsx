@@ -1,12 +1,16 @@
 import React, { useState } from "react";
 import LoginModal from "./../Others/LoginModal";
-
+import SignUpModal from "../Others/SignUpModal";
+import BookingModal from "../Others/BookingModal"; // ✅ NEW
 import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
 
-function NavBar() {
+function NavBar({ onLoginClick, onSignUpClick, onBookingClick }) {
 
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [isLoginOpen, setIsLoginOpen] = useState(false);
+    const [isSignUpOpen, setIsSignUpOpen] = useState(false); // ✅ NEW
+
+    const [isBookingOpen, setIsBookingOpen] = useState(false); // ✅ State for Booking Modal
 
     const navItems = [
         { name: "Home", href: "#home" },
@@ -48,7 +52,7 @@ function NavBar() {
                     {/* DESKTOP/TABLET ACTION BUTTONS (Hidden on small mobile) */}
                     <div className="hidden md:flex items-center space-x-3">
                         <button
-                            onClick={() => setIsLoginOpen(true)}
+                            onClick={onLoginClick}
                             className="text-[#F6C453] border border-white/20 px-4 py-2.5 rounded-md text-sm font-medium transition-all 
     hover:border-[#F6C453] hover:bg-[#F6C453]/10"
                         >
@@ -56,11 +60,18 @@ function NavBar() {
                         </button>
 
 
-                        <button className="bg-[#F6C453] text-black px-4 py-2.5 rounded-lg text-sm font-semibold hover:bg-[#e3b145] transition-all shadow-md shadow-[#f6c453]/20">
+                        {/* SIGN UP */}
+                        <button
+                            onClick={onSignUpClick} // ✅ OPEN SIGNUP MODAL
+                            className="bg-[#F6C453] text-black px-4 py-2 rounded-lg font-semibold"
+                        >
                             Sign Up
                         </button>
 
-                        <button className="hidden lg:inline-flex bg-white/10 text-[#F6C453] border border-[#F6C453]/40 px-4 py-2.5 rounded-lg text-sm font-semibold hover:bg-[#F6C453] hover:text-black transition-all shadow-[0_0_15px_rgba(246,196,83,0.25)]">
+                        <button
+                            onClick={onBookingClick} // ✅ Add this
+                            className="hidden lg:inline-flex bg-white/10 text-[#F6C453] border border-[#F6C453]/40 px-4 py-2.5 rounded-lg text-sm font-semibold hover:bg-[#F6C453] hover:text-black transition-all shadow-[0_0_15px_rgba(246,196,83,0.25)]"
+                        >
                             Book Now
                         </button>
                     </div>
@@ -104,19 +115,27 @@ function NavBar() {
                             Login
                         </button>
 
-                        <button className="w-full bg-[#F6C453] text-black px-4 py-2.5 rounded-lg text-sm font-semibold hover:bg-[#e3b145] transition-all shadow-md shadow-[#f6c453]/20">
+                        <button
+                            onClick={() => {
+                                setIsSignUpOpen(true); // ✅ MOBILE SIGNUP
+                                closeMenu();
+                            }}
+                            className="w-full bg-[#F6C453] text-black px-4 py-2 rounded-lg font-semibold"
+                        >
                             Sign Up
                         </button>
-                        <button className="w-full bg-white/10 text-[#F6C453] border border-[#F6C453]/40 px-4 py-2.5 rounded-lg text-sm font-semibold hover:bg-[#F6C453] hover:text-black transition-all shadow-[0_0_15px_rgba(246,196,83,0.25)]">
+                        <button
+                            onClick={() => {
+                                setIsBookingOpen(true); // ✅ Add this
+                                closeMenu();
+                            }}
+                            className="w-full bg-white/10 text-[#F6C453] border border-[#F6C453]/40 px-4 py-2.5 rounded-lg text-sm font-semibold hover:bg-[#F6C453] hover:text-black transition-all shadow-[0_0_15px_rgba(246,196,83,0.25)]"
+                        >
                             Book Now
                         </button>
                     </div>
                 </div>
             </div>
-            <LoginModal
-                isOpen={isLoginOpen}
-                onClose={() => setIsLoginOpen(false)}
-            />
 
         </nav>
     );

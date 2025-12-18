@@ -3,9 +3,9 @@ import { createPortal } from "react-dom";
 import { XMarkIcon } from "@heroicons/react/24/outline";
 
 function LoginModal({ isOpen, onClose }) {
+    
     if (!isOpen) return null;
 
-    // lock background scroll
     useEffect(() => {
         document.body.style.overflow = "hidden";
         return () => {

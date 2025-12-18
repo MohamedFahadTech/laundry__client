@@ -5,30 +5,51 @@ import ServicesSection from '../components/HomePage/ServiceSection';
 import PricingSection from '../components/HomePage/PricingSection';
 import ContactSection from '../components/HomePage/ContactSection';
 import LoginModal from "../components/Others/LoginModal";
+import SignUpModal from "../components/Others/SignUpModal";
+import BookingModal from "../components/Others/BookingModal";
 
 function HomePage() {
+  const [isLoginOpen, setIsLoginOpen] = useState(false);
+  const [isSignUpOpen, setIsSignUpOpen] = useState(false);
+  const [isBookingOpen, setIsBookingOpen] = useState(false);
 
-     const [isLoginOpen, setIsLoginOpen] = useState(false);
+  return (
+    <div className="min-h-screen bg-white font-sans">
+      <NavBar
+        onLoginClick={() => setIsLoginOpen(true)}
+        onSignUpClick={() => setIsSignUpOpen(true)}
+        onBookingClick={() => setIsBookingOpen(true)}
+      />
 
-    return (
-        <div className="min-h-screen bg-white font-sans">
-            <NavBar onLoginClick={() => setIsLoginOpen(true)} />
-            <main>
-                <HeroSection />
-                <ServicesSection />
-                <PricingSection />
-                <ContactSection />
-            </main>
-             <LoginModal
-                isOpen={isLoginOpen}
-                onClose={() => setIsLoginOpen(false)}
-            />
-            <footer className="py-8 bg-[#0B0C0F] text-center text-gray-400 border-t border-white/10">
-                &copy; {new Date().getFullYear()} SHIFA LAUNDRY. All rights reserved.
-            </footer>
-        </div>
-    );
+      <main>
+        <HeroSection />
+        <ServicesSection />
+        <PricingSection />
+        <ContactSection />
+      </main>
+
+      <LoginModal
+        isOpen={isLoginOpen}
+        onClose={() => setIsLoginOpen(false)}
+      />
+
+      <SignUpModal
+        openModal={isSignUpOpen}
+        onClose={() => setIsSignUpOpen(false)}
+        gotoLogin={() => {
+          setIsSignUpOpen(false);
+          setIsLoginOpen(true);
+        }}
+      />
+
+      <BookingModal
+        isOpen={isBookingOpen}
+        onClose={() => setIsBookingOpen(false)}
+      />
+    </div>
+  );
 }
+
 
 export default HomePage;
 
